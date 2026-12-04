@@ -182,3 +182,6 @@ Skrivi is released under the [MIT licence](LICENSE). Third-party libraries and
 downloaded speech models retain their own licences. PySide6 and Qt notices are
 listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and included with
 packaged builds.
+
+
+Portable local test builds: see [folder-based setup and limitations](docs/PORTABLE.md).

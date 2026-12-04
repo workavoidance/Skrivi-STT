@@ -1,0 +1,6 @@
+-r requirements-build.txt
+-c constraints-windows.txt
+ctranslate2==4.8.2
+tokenizers==0.23.2
+onnxruntime==1.30.0
+av==18.1.1
