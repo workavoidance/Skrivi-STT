@@ -51,10 +51,23 @@ def _application_data_root(root: Path) -> Path:
     return path
 
 
+def portable_directory() -> Path | None:
+    """A marker beside the frozen EXE opts into a movable, self-contained library."""
+    if not getattr(sys, "frozen", False):
+        return None
+    root = Path(sys.executable).resolve().parent
+    return root if (root / "portable.flag").is_file() else None
+
+
 def model_cache_directory(
     environment: Mapping[str, str] | None = None,
     home: Path | None = None,
 ) -> Path:
+    portable = portable_directory()
+    if portable is not None:
+        path = portable / "data" / "models"
+        path.mkdir(parents=True, exist_ok=True)
+        return path
     env = _environment(environment)
     root = (
         Path(env["LOCALAPPDATA"])
@@ -71,6 +84,13 @@ def settings_directory(
     environment: Mapping[str, str] | None = None,
     home: Path | None = None,
 ) -> Path:
+    portable = portable_directory()
+    if portable is not None:
+        path = portable / "data" / "settings"
+        if development:
+            path /= "development"
+        path.mkdir(parents=True, exist_ok=True)
+        return path
     env = _environment(environment)
     if env.get("APPDATA"):
         root = Path(env["APPDATA"])

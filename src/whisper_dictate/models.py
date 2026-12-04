@@ -572,6 +572,13 @@ class LocalModelManager:
             return requested, self.model_path(requested)
         if requested != "small" and self.is_installed("small"):
             return "small", self.model_path("small")
+        from whisper_dictate.runtime import portable_directory
+
+        if portable_directory() is not None:
+            raise ModelNotInstalledError(
+                "The portable speech model is missing. Restore the complete portable "
+                "folder or explicitly download a model in Settings."
+            )
         return "small", self.install("small", callback)
 
     def status(self, identifier: str) -> ModelStatus:

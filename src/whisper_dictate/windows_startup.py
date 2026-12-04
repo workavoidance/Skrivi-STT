@@ -263,6 +263,10 @@ def reconcile_startup_preference(
 
 def startup_manager_for_current_app(*, packaged: bool | None = None) -> StartupManager:
     """Return the startup implementation for the current Windows build."""
+    from whisper_dictate.runtime import portable_directory
+
+    if portable_directory() is not None:
+        return UnavailableStartupManager()
     if os.name != "nt" or not getattr(sys, "frozen", False):
         return UnavailableStartupManager()
     if packaged is None:
